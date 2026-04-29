@@ -1,0 +1,156 @@
+# Tech Stack & Frameworks
+
+## Overview
+
+This solution uses modern, battle-tested technologies that are popular in the industry. We chose these because they are:
+- Well-supported and actively maintained
+- Easy to find developers for
+- Suitable for the prototype phase with easy migration to production
+
+---
+
+## Backend
+
+### Node.js + Express
+- **What it is**: JavaScript runtime with a web framework
+- **Why we use it**: Fast development, huge ecosystem, perfect for REST APIs
+- **Files using it**: `/backend/src/index.js`, all route handlers
+
+### SQLite (Development) / PostgreSQL (Production)
+- **What it is**: Relational databases
+- **Why we use it**: Reliable, ACID-compliant, well-understood
+- **Alternative for production**: Can migrate to PostgreSQL without code changes
+
+### Node.js Crypto (AES-256-GCM)
+- **What it is**: Built-in encryption library
+- **Why we use it**: Industry-standard encryption for stored credentials
+- **Usage**: Encrypting user credentials before storage
+
+---
+
+## Mobile App
+
+### Flutter
+- **What it is**: Google's cross-platform UI toolkit
+- **Why we use it**: Single codebase for iOS and Android, beautiful UI
+- **Files**: `/mobile/identity_wallet/lib/`
+
+### Riverpod (State Management)
+- **What it is**: Flutter state management library
+- **Why we use it**: Simple, testable, scalable
+
+---
+
+## ML & Detection (Mocked for Prototype)
+
+### TensorFlow / PyTorch (Stubs)
+- **What it is**: Deep learning frameworks
+- **Why we include**: Will power the deepfake detection in production
+- **Current state**: API stubs that return mock results
+
+### Face Recognition Libraries
+- **What it is**: Pre-trained models for face detection
+- **Usage**: Liveness detection, face matching
+
+---
+
+## Privacy & Security
+
+### Zero-Knowledge Proofs (Mocked)
+- **What it is**: Cryptographic proofs that verify something without revealing data
+- **Why we use it**: Let users prove their age/income without showing documents
+- **Implementation**: BBS+ signatures stubbed for prototype
+
+### BBS+ Signatures
+- **What it is**: A signature scheme for selective disclosure
+- **Usage**: Unlinkable proofs - bank can't tell if you verified for another bank
+
+---
+
+## Infrastructure
+
+### Docker Compose
+- **What it is**: Local development environment
+- **Why we use it**: All services run locally with one command
+- **Files**: `docker-compose.yml`
+
+### REST API (OpenAPI)
+- **What it is**: Standard API specification
+- **Why we use it**: Banks can easily integrate
+- **Spec file**: `/docs/api-spec.yaml`
+
+---
+
+## Dependencies (Key Packages)
+
+### Backend (package.json)
+- express - Web framework
+- better-sqlite3 - SQLite driver
+- cors - Cross-origin support
+- uuid - Unique ID generation
+- jsonwebtoken - JWT authentication
+- bcrypt - Password hashing
+
+### Mobile (pubspec.yaml)
+- flutter - UI framework
+- flutter_riverpod - State management
+- http - API calls
+- local_auth - Biometric auth
+- flutter_secure_storage - Encrypted storage
+
+---
+
+## Project Structure
+
+```
+backend/src/
+├── index.js           # Entry point, Express setup
+├── routes/
+│   ├── auth.js       # Login, registration
+│   ├── credentials.js # Credential CRUD
+│   ├── consent.js    # Consent management
+│   └── verify.js     # Verification endpoints
+├── services/
+│   ├── encryption.js # AES-256 encryption
+│   ├── detection.js  # Deepfake detection stubs
+│   ├── anomaly.js    # Anomaly detection stubs
+│   └── zkproofs.js   # ZK proof stubs
+├── models/
+│   └── database.js   # SQLite setup
+└── utils/
+    └── helpers.js    # Common utilities
+
+mobile/identity_wallet/lib/
+├── main.dart         # App entry point
+├── screens/
+│   ├── home.dart    # Home screen
+│   ├── verify.dart  # Verification flow
+│   └── settings.dart
+├── widgets/
+│   └── components.dart
+└── services/
+    └── api.dart     # Backend communication
+```
+
+---
+
+## API Endpoints
+
+### Authentication
+- POST /api/auth/register - User registration
+- POST /api/auth/login - User login
+
+### Credentials
+- POST /api/credentials - Create credential
+- GET /api/credentials - List user's credentials
+- POST /api/credentials/verify - Verify credential
+
+### Consent
+- POST /api/consent/request - Bank requests consent
+- POST /api/consent/approve - User approves
+- GET /api/consent/list - View active consents
+
+### Verification
+- POST /api/verify/liveness - Check if real person
+- POST /api/verify/face - Face matching
+- POST /api/verify/anomaly - Check for suspicious patterns
